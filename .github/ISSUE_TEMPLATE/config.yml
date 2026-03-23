@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Upstream monorepo (uvspeed)
+    url: https://github.com/qbitOS/uvspeed
+    about: Implementation bugs in apps, shared modules, or the Rust engine usually belong in the main uvspeed repo unless they are Iron Line spec / docs only.
+  - name: Iron Line docs (this repo)
+    url: https://github.com/qbitOS/qbitos-iron-line/tree/main/docs
+    about: Architecture, channel contracts, and reference JSON live here.

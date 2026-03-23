@@ -1,0 +1,35 @@
+name: Feature Request
+description: Propose a change to Iron Line documentation, reference JSON, or org baseline
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Architecture changes** (L0–L7 definitions, new BroadcastChannels, cortical loop) should be decided in **[qbitOS/uvspeed](https://github.com/qbitOS/uvspeed)** first, then mirrored here via `UPSTREAM.md`.
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: What should change in this repo or in the upstream spec?
+    validations:
+      required: true
+
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Rationale
+      description: Why is this needed for implementers or org alignment?
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope
+      options:
+        - label: Doc-only (this mirror can merge without uvspeed change)
+          required: false
+        - label: Requires uvspeed change first
+          required: false
