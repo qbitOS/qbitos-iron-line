@@ -6,7 +6,7 @@
 
 | Source | Role |
 |--------|------|
-| [fornevercollective/uvspeed](https://github.com/fornevercollective/uvspeed) | Primary monorepo: `web/`, `crates/`, `qbit/iron-line/README.md`, `.cursor/rules/iron-line-architecture.mdc`, `speed-stack.json` |
+| [qbitOS/uvspeed](https://github.com/qbitOS/uvspeed) | Primary monorepo: `web/`, `crates/`, `qbit/iron-line/README.md`, `.cursor/rules/iron-line-architecture.mdc`, `speed-stack.json` |
 | [qbitOS/qbitos-freya](https://github.com/qbitOS/qbitos-freya) | Compliance baseline pattern (`COMPLIANCE.qmd`) |
 
 See **[UPSTREAM.md](UPSTREAM.md)** for which files to sync and how.
@@ -27,6 +27,12 @@ See **[UPSTREAM.md](UPSTREAM.md)** for which files to sync and how.
 2. **Bus** — Cross-app telemetry uses **`BroadcastChannel('iron-line')`** in browsers; other runtimes should emit equivalent events.
 3. **Gluelam** — Structural classification flows **prefixes → DAC → steno** before `.qbit` / preflight (see Compliance).
 4. **Alignment** — Terminal-class apps must load the shared quantum stack (see architecture doc).
+
+## Community
+
+- **[Code of Conduct](CODE_OF_CONDUCT.md)** — Contributor Covenant; report issues via [GitHub Issues](https://github.com/qbitOS/qbitos-iron-line/issues).
+- **[Contributing](CONTRIBUTING.md)** — how to propose changes and sync from upstream.
+- **[Security](SECURITY.md)** — responsible disclosure.
 
 ## License
 
