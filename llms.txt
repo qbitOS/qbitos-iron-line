@@ -1,0 +1,19 @@
+# qbitOS Iron Line — llms.txt
+
+> https://github.com/qbitOS/qbitos-iron-line
+
+## Summary
+
+Iron Line is an 8-layer (L0–L7) pipeline for qbitOS / ugrad: super-speed terminals (L0) through security/persona (L7), with a 24ms cortical-loop design target. Cross-app coordination uses browser `BroadcastChannel` names including `iron-line` (telemetry), `hexterm`, `quantum-prefixes`, and others.
+
+## Key files
+
+- docs/IRON_LINE_ARCHITECTURE.md — full specification
+- docs/iron-line-overview.md — condensed stack + channels
+- reference/speed-stack.json — JSON stages and timing
+- COMPLIANCE.qmd — org compliance baseline
+- .cursor/rules/iron-line-architecture.mdc — Cursor rule (same spec)
+
+## Upstream code
+
+https://github.com/fornevercollective/uvspeed

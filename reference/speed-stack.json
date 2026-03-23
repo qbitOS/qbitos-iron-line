@@ -1,0 +1,351 @@
+{
+  "name": "qbitOS Iron Line",
+  "version": "1.0.0",
+  "target": "0.0001μs per quantum gate operation",
+  "philosophy": "Every layer budgeted to the speed of light through silicon. Browser UI is the bottleneck — everything below it runs at quantum speed or stays out of the path.",
+
+  "timing_reference": {
+    "quantum_gate": "0.0001μs (100ps) — single-qubit gate on superconducting transmon",
+    "two_qubit_gate": "0.001μs (1ns) — CX/CNOT via cross-resonance",
+    "measurement": "0.5μs — dispersive readout",
+    "classical_feedback": "1μs — real-time conditional logic",
+    "light_1m": "0.00333μs — photon traverses 1 meter",
+    "cpu_cycle": "0.000333μs — M4 at 3GHz",
+    "l1_cache": "0.001μs — L1 hit",
+    "ram_access": "0.1μs — DRAM",
+    "ssd_read": "25μs — NVMe random 4K",
+    "network_local": "500μs — localhost loopback",
+    "browser_frame": "16666μs — 60fps vsync"
+  },
+
+  "iron_line": {
+    "description": "The immutable pipeline backbone. Data enters at any point, flows through classification, quantum mapping, organism binding, and de-extinction tether. Each stage has a timing budget.",
+
+    "stages": [
+      {
+        "id": "receive",
+        "name": "Link Receive",
+        "app": "qbit-search.html",
+        "input": "URL via BLE/mesh/AirDrop/clipboard/BroadcastChannel",
+        "output": "{ url, source, timestamp }",
+        "budget_us": 100,
+        "budget_note": "BLE latency dominates (~75ms), but pipeline entry is <100μs for local sources",
+        "status": "built"
+      },
+      {
+        "id": "steno_init",
+        "name": "Steno Channel Allocation",
+        "app": "qbit-steno.js",
+        "input": "incoming data from receive",
+        "output": "{ capacity, channelMap, encodingDepth: '19-bit' | '48-bit' }",
+        "budget_us": 15,
+        "budget_note": "Scan whitespace positions, allocate bit fields, determine 19-bit base or 48-bit extended encoding",
+        "status": "built"
+      },
+      {
+        "id": "ingest",
+        "name": "Asset Extraction",
+        "app": "qbit-search.html + visage-extract.py",
+        "input": "URL",
+        "output": "{ assets: [{ url, type, content, size }], manifest }",
+        "budget_us": 270000,
+        "budget_note": "270ms parallel HTTP fetch (9 assets/2.5MB). 0ms from chrome cache via console extract.",
+        "status": "built"
+      },
+      {
+        "id": "classify",
+        "name": "Quantum Prefix Classification",
+        "app": "quantum-prefixes.js",
+        "input": "source code text",
+        "output": "{ sym, cls, category } per line — 11 prefix symbols, 59 languages",
+        "budget_us": 50,
+        "budget_note": "classifyLine() is pure string matching — sub-50μs per line on M4",
+        "status": "built"
+      },
+      {
+        "id": "render_medical",
+        "name": "Medical DICOM Decode + Render",
+        "app": "qbit-medical.html",
+        "input": "ArrayBuffer (DICOM file)",
+        "output": "{ pixelData, metadata, windowWidth, windowCenter }",
+        "budget_us": 5000,
+        "budget_note": "5ms decode + render for 512×512 16-bit slice on canvas",
+        "status": "built"
+      },
+      {
+        "id": "body_system_map",
+        "name": "Body System → Quantum Circuit",
+        "app": "qbit-medical.html → uvqbit.html",
+        "input": "body system ID + region",
+        "output": "QASM circuit with anatomical qubit mapping",
+        "budget_us": 10,
+        "budget_note": "Lookup table — 10 systems × regions → pre-mapped circuits",
+        "status": "planned",
+        "mapping": {
+          "nervous":       { "qubits": 76, "gate": "RY/RZ", "organism": "human" },
+          "cardiovascular": { "qubits": 48, "gate": "CX",    "organism": "cat" },
+          "respiratory":    { "qubits": 35, "gate": "H",     "organism": "whale" },
+          "musculoskeletal": { "qubits": 18, "gate": "SWAP",  "organism": "ant" },
+          "digestive":      { "qubits": 24, "gate": "T",     "organism": "cuttlefish" },
+          "urinary":        { "qubits": 12, "gate": "S",     "organism": "jellyfish" },
+          "endocrine":      { "qubits": 8,  "gate": "Rz",    "organism": "coral" },
+          "reproductive":   { "qubits": 6,  "gate": "X",     "organism": "starfish" },
+          "lymphatic":      { "qubits": 4,  "gate": "CZ",    "organism": "sponge" },
+          "integumentary":  { "qubits": 3,  "gate": "I",     "organism": "amoeba" }
+        }
+      },
+      {
+        "id": "quantum_exec",
+        "name": "Quantum Circuit Execution",
+        "app": "uvqbit.html / IBM Quantum / local QSim",
+        "input": "QASM circuit",
+        "output": "statevector / counts / density matrix",
+        "budget_us": 0.1,
+        "budget_note": "0.0001μs (100ps) per gate × depth. The target. Everything else serves this.",
+        "status": "built (simulator), connected (IBM)"
+      },
+      {
+        "id": "ik_rig",
+        "name": "IK Rig Organism Binding",
+        "app": "Act VI (planned)",
+        "input": "statevector + organism skeleton",
+        "output": "joint angles (theta, phi per joint) → animated skeleton",
+        "budget_us": 500,
+        "budget_note": "65-joint hierarchy × trig = <500μs. Rendering at 60fps (16.6ms) leaves 16ms headroom.",
+        "status": "planned",
+        "organisms": [
+          { "name": "Amoeba",     "qubits": 3,   "joints": 8,   "motion": "pseudopod flow" },
+          { "name": "Sponge",     "qubits": 4,   "joints": 12,  "motion": "filter pulse" },
+          { "name": "Jellyfish",  "qubits": 6,   "joints": 16,  "motion": "bell contraction" },
+          { "name": "Starfish",   "qubits": 8,   "joints": 15,  "motion": "arm crawl" },
+          { "name": "Coral",      "qubits": 10,  "joints": 20,  "motion": "polyp extension" },
+          { "name": "Flatworm",   "qubits": 12,  "joints": 24,  "motion": "ciliary glide" },
+          { "name": "Ant",        "qubits": 18,  "joints": 32,  "motion": "hexapod gait" },
+          { "name": "Cuttlefish", "qubits": 24,  "joints": 40,  "motion": "chromatophore wave" },
+          { "name": "Octopus",    "qubits": 35,  "joints": 65,  "motion": "arm coordination" },
+          { "name": "Whale",      "qubits": 35,  "joints": 45,  "motion": "fluking + song" },
+          { "name": "Cat",        "qubits": 48,  "joints": 55,  "motion": "quadruped gait" },
+          { "name": "Human",      "qubits": 76,  "joints": 65,  "motion": "bipedal + hands" },
+          { "name": "Thylacine",  "qubits": 52,  "joints": 55,  "motion": "marsupial bound" },
+          { "name": "Dodo",       "qubits": 32,  "joints": 42,  "motion": "flightless waddle" },
+          { "name": "Mammoth",    "qubits": 80,  "joints": 60,  "motion": "proboscidean stride" },
+          { "name": "Passenger Pigeon", "qubits": 28, "joints": 38, "motion": "flock murmuration" },
+          { "name": "Quagga",     "qubits": 56,  "joints": 52,  "motion": "equine gallop" },
+          { "name": "Tasmanian Tiger", "qubits": 52, "joints": 55, "motion": "jaw gape + stalk" },
+          { "name": "Great Auk",  "qubits": 30,  "joints": 36,  "motion": "diving propulsion" },
+          { "name": "Steller Sea Cow", "qubits": 64, "joints": 48, "motion": "sirenian drift" },
+          { "name": "Baiji Dolphin",   "qubits": 44, "joints": 42, "motion": "echolocation spiral" }
+        ]
+      },
+      {
+        "id": "de_extinction_tether",
+        "name": "De-Extinction Pipeline Tether",
+        "app": "qbit-search.html (command: tether)",
+        "input": "organism + quantum motion data + genomic reference",
+        "output": "vibrational fingerprint + motion cycle export + QASM organism circuit",
+        "budget_us": 1000,
+        "budget_note": "1ms to compute full organism fingerprint from quantum state → IK → audio → export",
+        "status": "planned"
+      },
+      {
+        "id": "steno_cortical",
+        "name": "Cortical Steno Bridge",
+        "app": "qbit-steno.js + qvid-neural-neuralink.js",
+        "input": "pipeline output with accumulated steno metadata",
+        "output": "return-path data with neural band + electrode zone + confidence encoded in whitespace",
+        "budget_us": 20,
+        "budget_note": "Encode cortical zone (8 N1 electrodes), neural band (theta/alpha/gamma), confidence into whitespace for 24ms loop return",
+        "status": "built"
+      }
+    ]
+  },
+
+  "broadcast_channels": {
+    "qbit-search":      "Pipeline commands, URL ingestion, asset discovery",
+    "qbit-search-mesh": "P2P mesh URL sharing across devices",
+    "hexterm":           "Terminal commands, code transfer, serial data",
+    "quantum-prefixes":  "Prefix classification state sync across all apps",
+    "hexcast-stream":    "Video frame broadcast",
+    "history-search":    "Search engine ready/state sync",
+    "iron-line":         "Pipeline state bus — stage transitions, timing telemetry, organism binding events"
+  },
+
+  "apps": {
+    "qbit-raw.html":      { "lines": 465,  "kb": 27,   "role": "L0 raw terminal — 0.6ms boot, ⌘K palette, layer bar, night watch, 28 commands", "status": "built" },
+    "qbit-raw-v1.html":   { "lines": 262,  "kb": 13,   "role": "L0 pure speed — zero decoration, 20 commands, 6.8ms boot", "status": "archived" },
+    "qbit-raw-v2.html":   { "lines": 416,  "kb": 22,   "role": "L0 quantum gutter — night watch, gluelam, DAC+, coverage", "status": "archived" },
+    "qbit-search.html":   { "lines": 1224, "kb": 53,   "role": "Iron Line L1-L2 terminal — 3-panel, BLE/mesh, browser, pipeline", "status": "built" },
+    "qbit-medical.html":  { "lines": 726,  "kb": 28,   "role": "DICOM viewer — 10 body systems, neuron speed tests", "status": "built" },
+    "qbit-studio.html":   { "lines": 922,  "kb": 56,   "role": "Design studio — AI chat, retro components, live preview", "status": "built" },
+    "nterminal.html":      { "lines": 6598, "kb": 382,  "role": "Quantum terminal — cinema, cryostat, QPU, xterm REPL", "status": "built" },
+    "uvqbit.html":         { "lines": 7592, "kb": 433,  "role": "Quantum IDE — Bloch, QASM, IBM, circuits, pricing", "status": "built" },
+    "quantum-notepad.html": { "lines": 16482, "kb": 1059, "role": "Notebook — cells, gutter, terminal, sidebar, heatmap", "status": "built" },
+    "kbatch.html":         { "lines": 8336, "kb": 581,  "role": "Keyboard analyzer — 15 layouts, 121 capsules, IBM bridge", "status": "built" },
+    "terminal.html":       { "lines": 5155, "kb": 244,  "role": "HexTerm — xterm.js, prefix FS, compliance, training", "status": "built" },
+    "qbit-globe.html":    { "lines": 1119, "kb": 60,   "role": "3D globe — QPU locations, geo-quantum codex", "status": "built" },
+    "hexbench.html":       { "lines": 2802, "kb": 173,  "role": "Voltage lab — PSU, Arduino, node workbench", "status": "built" },
+    "search.html":         { "lines": 1911, "kb": 112,  "role": "Universal search — 17 connectors, timeline strip", "status": "built" },
+    "qbit-steno-term.html": { "lines": 340,  "kb": 18,   "role": "Steno-native terminal — every byte carries signal, encode/decode/analyze/hex/pipeline", "status": "built" },
+    "qbit-steno-pad.html":   { "lines": 178,  "kb": 9,    "role": "Dual-pane steno editor — Channel A code, Channel B decoded metadata, scroll-locked, .steno save/load", "status": "built" },
+    "micrograd-steno.html":  { "lines": 640,  "kb": 28,   "role": "μgrad — iterative AI training terminal. Full autograd engine, 4 datasets (xor/circle/spiral/moon), generational learning with steno-primed weights, smart early stopping, 337x warm speedup, localStorage persistence. CLI: train|evolve|bench|arch|data|gen|speed|steno|status. R0 foundation for iteration ladder R0→R5.", "status": "built" }
+  },
+
+  "shared_modules": {
+    "quantum-prefixes.js": { "role": "Base classification engine — 11 symbols, 59 languages, BroadcastChannel sync", "apps": 37, "status": "built" },
+    "qbit-dac.js":         { "role": "Unified .qbit codec — DAC+ tracks/stripes/complexity + steno encode/decode/strip/extract/reinject/map/pipeline, deploy toggle (full|prefix-only|off), isomorphic", "apps": 37, "lines": 650, "status": "built" },
+    "qbit-steno.js":       { "role": "Steganographic quantum codec — 13 Unicode space variants, 19-bit DAC encoding per line, round-trip verified across 59 langs, isomorphic (browser+Node.js)", "apps": 4, "lines": 260, "status": "built" },
+    "quantum-theme.css":   { "role": "Shared light/dark theme variables", "status": "built" }
+  },
+
+  "chat_corpus": {
+    "file": "chat-corpus.json",
+    "sessions": 8,
+    "total_size_mb": 42,
+    "role": "Indexed development history — L2 Commander training data, cross-session decisions, artifact registry",
+    "status": "built"
+  },
+
+  "plan_corpus": {
+    "index_file": "plans/plan-corpus-index.json",
+    "indexer": "web/plan-corpus-indexer.js",
+    "total_plans": 110,
+    "total_categories": 47,
+    "total_lines": 28953,
+    "coverage_percent": 45,
+    "master_plan": "plans/prefix_pipeline_product_plan_16ffe06a.plan.md",
+    "role": "Architectural decision history — 110 plans, DCA-classified, version deltas, P-addresses",
+    "status": "built"
+  },
+
+  "cursor_rules": {
+    "total_files": 11,
+    "always_apply": 5,
+    "contextual": 6,
+    "role": "AI context rules — project context, prefixes, tools, pre-push, chunking, corpus, plans, auto-tasks",
+    "status": "built"
+  },
+
+  "scripts": {
+    "visage-extract.py":  { "lines": 1234, "role": "Asset extraction pipeline — HAR/HTTP/cache → parallel download", "status": "built" },
+    "visage-console-extract.js": { "role": "Chrome cache extraction — zero network, all assets from browser memory", "status": "built" }
+  },
+
+  "layers": [
+    {
+      "id": 0,
+      "name": "Super Speed Terminal",
+      "role": "Bare bones sub-ms terminal — the base everything mounts on",
+      "apps": ["qbit-raw.html (v3, 465 lines, 0.6ms boot)", "qbit-raw-v1.html (262 lines, pure speed)", "qbit-raw-v2.html (416 lines, quantum gutter)", "qbit-search.html (3-panel)", "micrograd-steno.html (μgrad — iterative AI terminal, 337x speedup)"],
+      "budget_us": 600,
+      "budget_note": "0.6ms cold boot (qbit-raw v3). Zero CDN, zero canvas, zero animation. 28 commands, ⌘K palette, ⌘1-8 layer hop, night watch, gluelam.",
+      "status": "built",
+      "benchmark": {
+        "boot_ms": 0.6,
+        "dom_1k_nodes_ms": 2.7,
+        "math_1m_sqrt_ms": 7.2,
+        "string_10k_ms": 0.2,
+        "json_1k_rt_ms": 0.2,
+        "prefix_1k_classify_ms": 1.4,
+        "total_ms": 12.8,
+        "ops_per_ms": 235312,
+        "verdict": "on fire"
+      },
+      "flow": "keyboard → command dispatch → output | ⌘K palette | ⌘1-8 layer hop | night watch paste-to-classify"
+    },
+    {
+      "id": 1,
+      "name": "Terminal + Search",
+      "role": "BLE/mesh/AirDrop ingestion, parallel extract, browser pane, asset discovery",
+      "apps": ["qbit-search.html", "visage-extract.py", "visage-console-extract.js"],
+      "budget_us": 270000,
+      "budget_note": "270ms HTTP fetch / 0ms cache extract",
+      "status": "built",
+      "flow": "URL receive → fetch/cache → classify → asset manifest"
+    },
+    {
+      "id": 2,
+      "name": "Terminal Commander",
+      "role": "Race AI agents/builders — Ollama local + IBM Quantum + RNDR dispatch",
+      "apps": ["qbit-search.html (commander mode)"],
+      "budget_us": 500000,
+      "budget_note": "<500ms agent dispatch, parallel execution, first-wins",
+      "status": "pending",
+      "flow": "prompt → N agents race → first valid result → cancel losers"
+    },
+    {
+      "id": 3,
+      "name": "Quantum Terminal",
+      "role": "QASM execution, Bloch spheres, QPU selector, cryostat, circuit builder",
+      "apps": ["nterminal.html", "uvqbit.html"],
+      "budget_us": 0.1,
+      "budget_note": "0.0001μs (100ps) per gate — the target",
+      "status": "built",
+      "flow": "QASM circuit → QPU/simulator → statevector/counts → telemetry"
+    },
+    {
+      "id": 4,
+      "name": "Notepad / Everything",
+      "role": "Cells, notebooks, design studio, prefix gutter on everything",
+      "apps": ["quantum-notepad.html", "qbit-studio.html", "research-lab.html", "archflow.html"],
+      "budget_us": 16666,
+      "budget_note": "60fps frame budget — human interaction layer",
+      "status": "built",
+      "flow": "content → classifyLine() → prefix gutter → export with quantum metadata"
+    },
+    {
+      "id": 5,
+      "name": "RNDR + Data Handler",
+      "role": "Render pipeline, OTOY bridge, DICOM routing, asset export",
+      "apps": ["qbit-medical.html", "hexcast.html", "hexbench.html"],
+      "budget_us": 5000,
+      "budget_note": "5ms DICOM decode, <16ms render, RNDR network for cinema",
+      "status": "partial",
+      "flow": "data → decode → render target (Canvas/WebGL/WebGPU/RNDR) → display"
+    },
+    {
+      "id": 6,
+      "name": "Research / Medical / AI",
+      "role": "Body systems, organism mapping, IK rig, de-extinction tether, AI diagnostic",
+      "apps": ["qbit-medical.html", "research-lab.html", "Act VI (planned)"],
+      "budget_us": 1000,
+      "budget_note": "500μs IK solve + 1ms fingerprint",
+      "status": "partial",
+      "flow": "body system → organism → quantum circuit → IK skeleton → vibrational fingerprint"
+    },
+    {
+      "id": 7,
+      "name": "Security / Search / Persona",
+      "role": "Compliance capsules, proof chain, identity, tone, cortical interface tether",
+      "apps": ["kbatch.html", "terminal.html", "search.html", "jawta-audio.html"],
+      "budget_us": 0,
+      "budget_note": "Real-time — no budget, always-on sentinel",
+      "status": "partial",
+      "flow": "signal → compliance check → proof chain → persona → cortical tether"
+    }
+  ],
+
+  "cortical_loop": {
+    "description": "Neuralink → Quantum → RNDR → Viewer/Device → back to cortex",
+    "path": [
+      { "step": 1, "from": "Cortical Interface (Neuralink/Cortical Labs)", "to": "Layer 7: Security/Persona", "signal": "neural spike train → decoded intent", "budget_us": 1000 },
+      { "step": 2, "from": "Layer 7", "to": "Layer 6: Medical AI", "signal": "intent → body system mapping → organism selection", "budget_us": 10 },
+      { "step": 3, "from": "Layer 6", "to": "Layer 3: Quantum Terminal", "signal": "QASM circuit → QPU execution", "budget_us": 0.1 },
+      { "step": 4, "from": "Layer 3", "to": "Layer 5: RNDR + Data", "signal": "statevector → render pipeline → visual/audio output", "budget_us": 5000 },
+      { "step": 5, "from": "Layer 5", "to": "Layer 7: Device", "signal": "rendered frame → display/haptic/audio → cortical feedback", "budget_us": 16666 },
+      { "step": 6, "from": "Layer 7", "to": "Cortical Interface", "signal": "feedback → neural stimulation → perception", "budget_us": 1000 }
+    ],
+    "total_loop_budget_us": 23676,
+    "note": "Full cortical round-trip in ~24ms — faster than conscious perception (~100ms). The quantum layer at step 3 is 237 million times faster than the full loop."
+  },
+
+  "speed_targets": {
+    "gate_operation":    { "target_us": 0.0001, "unit": "μs", "note": "100 picoseconds — transmon single-qubit gate" },
+    "classify_line":     { "target_us": 50,     "unit": "μs", "note": "quantum prefix classification per line" },
+    "pipeline_hop":      { "target_us": 10,     "unit": "μs", "note": "BroadcastChannel message between stages" },
+    "ik_frame":          { "target_us": 500,    "unit": "μs", "note": "full skeleton solve for one animation frame" },
+    "organism_fingerprint": { "target_us": 1000, "unit": "μs", "note": "quantum state → vibrational identity" },
+    "render_frame":      { "target_us": 16666,  "unit": "μs", "note": "60fps vsync budget" },
+    "asset_extract":     { "target_us": 270000, "unit": "μs", "note": "parallel HTTP fetch (current best)" },
+    "cache_extract":     { "target_us": 5000,   "unit": "μs", "note": "chrome cache unpack (target)" }
+  }
+}
