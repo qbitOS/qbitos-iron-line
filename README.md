@@ -33,3 +33,7 @@ See **[UPSTREAM.md](UPSTREAM.md)** for which files to sync and how.
 Licensed under **MIT OR Apache-2.0** — see [LICENSE](LICENSE), [LICENSE-MIT](LICENSE-MIT), [LICENSE-APACHE](LICENSE-APACHE). Apache-2.0 text matches [qbitOS/qbitos-freya](https://github.com/qbitOS/qbitos-freya).
 
 Copyright © 2026 Tad R. Ericson.
+
+## GitHub
+
+First-time push and remote setup: **[GITHUB.md](GITHUB.md)**.
